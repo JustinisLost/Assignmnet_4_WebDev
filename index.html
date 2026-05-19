@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokémon Memory Card Game</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+</head>
+
+<body>
+  <div class="container">
+    <!-- Header with Controls -->
+    <header class="header">
+      <div class="header-title">
+        <h1>Pokémon Memory Game</h1>
+      </div>
+
+      <div class="controls-section">
+        <div class="theme-controls">
+          <label for="theme-select">Theme:</label>
+          <select id="theme-select">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+
+        <div class="difficulty-controls">
+          <label for="difficulty-select">Difficulty:</label>
+          <select id="difficulty-select">
+            <option value="easy">Easy (8 cards, 60s)</option>
+            <option value="medium" selected>Medium (12 cards, 90s)</option>
+            <option value="hard">Hard (16 cards, 120s)</option>
+          </select>
+        </div>
+
+        <div class="button-controls">
+          <button id="start-btn" class="btn btn-primary">Start Game</button>
+          <button id="reset-btn" class="btn btn-secondary">Reset</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Status Section -->
+    <div class="status-section">
+      <div class="status-item">
+        <span class="status-label"> Time:</span>
+        <span id="timer" class="status-value">90</span>s
+      </div>
+      <div class="status-item">
+        <span class="status-label"> Clicks:</span>
+        <span id="clicks" class="status-value">0</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label"> Matched:</span>
+        <span id="matched" class="status-value">0</span>
+        <span class="status-value">/</span>
+        <span id="total-pairs" class="status-value">6</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label"> Pairs Left:</span>
+        <span id="pairs-left" class="status-value">6</span>
+      </div>
+    </div>
+
+    <!-- Power-up Section -->
+    <div class="powerup-section">
+      <button id="powerup-btn" class="btn btn-powerup" title="Click to reveal all cards for 3 seconds. Use wisely!">
+         Power-up (Reveal All)
+      </button>
+      <span id="powerup-info" class="powerup-info">Available!</span>
+    </div>
+
+    <!-- Game Grid -->
+    <div id="game_grid" class="game-grid"></div>
+
+    <!-- Message Overlay -->
+    <div id="message-overlay" class="message-overlay">
+      <div class="message-box">
+        <h2 id="message-title">Game Over!</h2>
+        <p id="message-text">You ran out of time. Try again!</p>
+        <button id="message-btn" class="btn btn-primary">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+
+</html>
